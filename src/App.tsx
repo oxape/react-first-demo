@@ -31,7 +31,8 @@ function App() {
 
   const menuItems = [
     { text: 'Home', icon: <HomeIcon />, path: '/' },
-    { text: 'Counter', icon: <CounterIcon />, path: '/counter' }
+    { text: 'Counter', icon: <CounterIcon />, path: '/counter' },
+    { text: 'Settings', icon: <SettingsIcon />, path: '/settings' }
   ]
 
   const handleDrawerToggle = () => {
@@ -156,6 +157,9 @@ function App() {
               <MenuIcon />
             </IconButton>
           )}
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Welcome, {useUserStore().username}
+          </Typography>
         </Toolbar>
         <Outlet />
       </Box>
