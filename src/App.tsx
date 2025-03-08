@@ -54,7 +54,6 @@ function App() {
           }}
           sx={{
             '& .MuiDrawer-paper': {
-              width: { sm: isCollapsed ? 64 : drawerWidth },
               boxSizing: 'border-box',
               overflowX: 'hidden',
               transition: theme.transitions.create('width', {
