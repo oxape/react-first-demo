@@ -24,6 +24,7 @@ function App() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isCollapsed, setIsCollapsed] = useState(false)
 
   const menuItems = [
     { text: 'Home', icon: <HomeIcon />, path: '/' },
@@ -55,7 +56,7 @@ function App() {
       <CssBaseline />
       <Box
         component="nav"
-        sx={{ width: { sm: drawerWidth }, flexShrink: { sm: 0 } }}
+        sx={{ width: { sm: isCollapsed ? 56 : drawerWidth }, flexShrink: { sm: 0 } }}
       >
         <Drawer
           variant={isMobile ? 'temporary' : 'permanent'}
@@ -66,12 +67,50 @@ function App() {
           }}
           sx={{
             '& .MuiDrawer-paper': {
-              width: drawerWidth,
-              boxSizing: 'border-box'
+              width: isCollapsed ? 56 : drawerWidth,
+              boxSizing: 'border-box',
+              overflowX: 'hidden',
+              transition: theme.transitions.create('width', {
+                easing: theme.transitions.easing.sharp,
+                duration: theme.transitions.duration.leavingScreen,
+              }),
             }
           }}
         >
-          {drawer}
+          <Toolbar>
+            <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
+              <MenuIcon />
+            </IconButton>
+          </Toolbar>
+          <List>
+            {menuItems.map((item) => (
+              <ListItem key={item.text} disablePadding>
+                <ListItemButton 
+                  component={Link} 
+                  to={item.path}
+                  sx={{
+                    minHeight: 48,
+                    justifyContent: isCollapsed ? 'center' : 'initial',
+                    px: 2.5,
+                  }}
+                >
+                  <ListItemIcon
+                    sx={{
+                      minWidth: 0,
+                      mr: isCollapsed ? 'auto' : 3,
+                      justifyContent: 'center',
+                    }}
+                  >
+                    {item.icon}
+                  </ListItemIcon>
+                  <ListItemText 
+                    primary={item.text} 
+                    sx={{ opacity: isCollapsed ? 0 : 1 }} 
+                  />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
         </Drawer>
       </Box>
       <Box
