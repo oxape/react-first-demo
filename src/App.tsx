@@ -8,6 +8,7 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  AppBar,
   Toolbar,
   IconButton,
   useTheme,
@@ -19,6 +20,8 @@ import CounterIcon from '@mui/icons-material/Calculate'
 import { Link, Outlet } from 'react-router-dom'
 
 const drawerWidth = 240
+
+const backgroundColor = '#2196f3'
 
 function App() {
   const theme = useTheme()
@@ -53,7 +56,9 @@ function App() {
             keepMounted: true // Better open performance on mobile.
           }}
           sx={{
+            backgroundColor,
             '& .MuiDrawer-paper': {
+              width: { sm: isCollapsed ? 64 : drawerWidth },
               boxSizing: 'border-box',
               overflowX: 'hidden',
               transition: theme.transitions.create('width', {
@@ -63,24 +68,44 @@ function App() {
             }
           }}
         >
-          <Toolbar
-            sx={{
-              minHeight: '64px !important', // 确保Toolbar高度
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: isCollapsed ? 'center' : 'flex-start',
-              px: isCollapsed ? 0 : 2 // 调整内边距
-            }}
+          <AppBar
+            position="static"
+            sx={{ '& .MuiToolbar-root': { padding: 2.5 } }}
           >
-            <IconButton
-              onClick={() => setIsCollapsed(!isCollapsed)}
+            <Toolbar
               sx={{
-                margin: isCollapsed ? '0 auto' : 'inherit' // 居中图标
+                minHeight: '64px !important', // 确保Toolbar高度
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-start'
+                /*
+                // px: 2.5 // 调整内边距，直接设置px会被媒体查询类覆盖，要么使用放在AppBar内部，使用& .MuiToolbar-root修改
+                要么使用disableGutters禁用内边距
+                */
               }}
             >
-              <MenuIcon />
-            </IconButton>
-          </Toolbar>
+              <IconButton
+                onClick={() => setIsCollapsed(!isCollapsed)}
+                sx={{
+                  '&:active': {
+                    // 去掉激活（点击）状态下的背景颜色变化
+                    backgroundColor: 'transparent',
+                    // 去掉激活状态下可能有的阴影等效果
+                    boxShadow: 'none'
+                  },
+                  '&:focus': {
+                    // 去掉聚焦状态下的样式变化
+                    outline: 'none'
+                  },
+                  px: 0,
+                  pt: 0,
+                  pb: 0
+                }}
+              >
+                <MenuIcon />
+              </IconButton>
+            </Toolbar>
+          </AppBar>
           <List>
             {menuItems.map((item) => (
               <ListItem key={item.text} disablePadding>
