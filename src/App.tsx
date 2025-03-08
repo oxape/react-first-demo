@@ -20,7 +20,8 @@ import HomeIcon from '@mui/icons-material/Home'
 import CounterIcon from '@mui/icons-material/Calculate'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { Link, Outlet } from 'react-router-dom'
-import { useUserStore } from './contexts/UserContext'
+import { UserContextModule } from './contexts/UserContext'
+const { useUser } = UserContextModule
 
 const drawerWidth = 240
 
@@ -161,7 +162,7 @@ function App() {
             </IconButton>
           )}
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Welcome, {useUserStore().username}
+            Welcome, {useUser().username}
           </Typography>
         </Toolbar>
         <Outlet />

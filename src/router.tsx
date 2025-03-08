@@ -3,13 +3,14 @@ import App from './App'
 import Home from './pages/Home'
 import Counter from './pages/Counter'
 import Settings from './pages/Settings'
-import { UserProvider } from './contexts/UserContext'
+import { UserContextModule } from './contexts/UserContext'
+const { Provider } = UserContextModule
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: (
-      <UserProvider>
+      <Provider>
         <App />
       </UserProvider>
     ),

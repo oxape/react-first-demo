@@ -1,10 +1,11 @@
 import { observer } from 'mobx-react-lite'
 import { useState } from 'react'
 import { TextField, Button, Typography, Box } from '@mui/material'
-import { useUserStore } from '../contexts/UserContext'
+import { UserContextModule } from '../contexts/UserContext'
+const { useUser } = UserContextModule
 
 const Settings = observer(() => {
-  const userStore = useUserStore()
+  const userStore = useUser()
   const [newUsername, setNewUsername] = useState('')
 
   const handleSave = () => {
