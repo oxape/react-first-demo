@@ -35,28 +35,15 @@ function App() {
     setMobileOpen(!mobileOpen)
   }
 
-  const drawer = (
-    <div>
-      <Toolbar />
-      <List>
-        {menuItems.map((item) => (
-          <ListItem key={item.text} disablePadding>
-            <ListItemButton component={Link} to={item.path}>
-              <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </div>
-  )
-
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
       <Box
         component="nav"
-        sx={{ width: { sm: isCollapsed ? 56 : drawerWidth }, flexShrink: { sm: 0 } }}
+        sx={{
+          width: { sm: isCollapsed ? 56 : drawerWidth },
+          flexShrink: { sm: 0 }
+        }}
       >
         <Drawer
           variant={isMobile ? 'temporary' : 'permanent'}
@@ -72,8 +59,8 @@ function App() {
               overflowX: 'hidden',
               transition: theme.transitions.create('width', {
                 easing: theme.transitions.easing.sharp,
-                duration: theme.transitions.duration.leavingScreen,
-              }),
+                duration: theme.transitions.duration.leavingScreen
+              })
             }
           }}
         >
@@ -85,27 +72,27 @@ function App() {
           <List>
             {menuItems.map((item) => (
               <ListItem key={item.text} disablePadding>
-                <ListItemButton 
-                  component={Link} 
+                <ListItemButton
+                  component={Link}
                   to={item.path}
                   sx={{
                     minHeight: 48,
                     justifyContent: isCollapsed ? 'center' : 'initial',
-                    px: 2.5,
+                    px: 2.5
                   }}
                 >
                   <ListItemIcon
                     sx={{
                       minWidth: 0,
                       mr: isCollapsed ? 'auto' : 3,
-                      justifyContent: 'center',
+                      justifyContent: 'center'
                     }}
                   >
                     {item.icon}
                   </ListItemIcon>
-                  <ListItemText 
-                    primary={item.text} 
-                    sx={{ opacity: isCollapsed ? 0 : 1 }} 
+                  <ListItemText
+                    primary={item.text}
+                    sx={{ opacity: isCollapsed ? 0 : 1 }}
                   />
                 </ListItemButton>
               </ListItem>
