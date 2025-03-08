@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx'
 
-export class CounterStore {
+export default class CounterStore {
   count = 0
 
   constructor(initialValue = 0) {
