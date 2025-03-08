@@ -9,6 +9,7 @@ import {
   ListItemIcon,
   ListItemText,
   AppBar,
+  Typography,
   Toolbar,
   IconButton,
   useTheme,
@@ -32,7 +33,7 @@ function App() {
   const menuItems = [
     { text: 'Home', icon: <HomeIcon />, path: '/' },
     { text: 'Counter', icon: <CounterIcon />, path: '/counter' },
-    { text: 'Settings', icon: <SettingsIcon />, path: '/settings' }
+    { text: 'Settings', icon: <HomeIcon />, path: '/settings' }
   ]
 
   const handleDrawerToggle = () => {
