@@ -1,9 +1,10 @@
 import { makeAutoObservable } from 'mobx'
 
-class CounterStore {
+export class CounterStore {
   count = 0
 
-  constructor() {
+  constructor(initialValue = 0) {
+    this.count = initialValue
     makeAutoObservable(this)
   }
 
@@ -19,6 +20,3 @@ class CounterStore {
     this.count = 0
   }
 }
-
-const counterStore = new CounterStore()
-export { counterStore, CounterStore }
