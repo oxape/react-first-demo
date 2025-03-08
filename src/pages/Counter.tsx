@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { Button, Typography, Box } from '@mui/material'
-import counterStore from '../stores/counterStore'
+import { counterStore, CounterStore } from '../stores/counterStore'
 
 const Counter = observer(({ counterStore }: { counterStore: CounterStore }) => {
   return (
