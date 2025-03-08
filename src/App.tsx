@@ -64,17 +64,19 @@ function App() {
             }
           }}
         >
-          <Toolbar sx={{ 
-            minHeight: '64px !important',  // 确保Toolbar高度
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: isCollapsed ? 'center' : 'flex-start',
-            px: isCollapsed ? 0 : 2  // 调整内边距
-          }}>
-            <IconButton 
+          <Toolbar
+            sx={{
+              minHeight: '64px !important', // 确保Toolbar高度
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: isCollapsed ? 'center' : 'flex-start',
+              px: isCollapsed ? 0 : 2 // 调整内边距
+            }}
+          >
+            <IconButton
               onClick={() => setIsCollapsed(!isCollapsed)}
               sx={{
-                margin: isCollapsed ? '0 auto' : 'inherit'  // 居中图标
+                margin: isCollapsed ? '0 auto' : 'inherit' // 居中图标
               }}
             >
               <MenuIcon />
