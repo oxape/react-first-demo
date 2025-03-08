@@ -1,8 +1,8 @@
 import { observer } from 'mobx-react-lite'
 import { Button, Typography, Box } from '@mui/material'
-import { CounterStore } from '../stores/counterStore'
+import { counterStore, CounterStore } from '../stores/counterStore'
 
-const Counter = observer(({ counterStore }: { counterStore: CounterStore }) => {
+const Counter = observer(({ counterStore = counterStore }: { counterStore?: CounterStore }) => {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Typography variant="h4" gutterBottom>
