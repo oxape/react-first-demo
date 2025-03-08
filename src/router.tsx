@@ -1,7 +1,7 @@
-import { createBrowserRouter } from 'react-router-dom';
-import App from './App';
-import Home from './pages/Home';
-import Counter from './pages/Counter';
+import { createBrowserRouter } from 'react-router-dom'
+import App from './App'
+import Home from './pages/Home'
+import Counter from './pages/Counter'
 
 const router = createBrowserRouter([
   {
@@ -18,6 +18,6 @@ const router = createBrowserRouter([
       }
     ]
   }
-]);
+])
 
-export default router;
+export default router
