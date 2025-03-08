@@ -1,6 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
-import Home from './pages/Home'
 import Counter from './pages/Counter'
 
 const router = createBrowserRouter([
@@ -10,7 +9,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />
+        element: <Counter />
       },
       {
         path: 'counter',
