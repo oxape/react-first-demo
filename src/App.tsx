@@ -54,7 +54,7 @@ function App() {
           }}
           sx={{
             '& .MuiDrawer-paper': {
-              width: isCollapsed ? 56 : drawerWidth,
+              width: isCollapsed ? 64 : drawerWidth,  // 增加收起时的宽度
               boxSizing: 'border-box',
               overflowX: 'hidden',
               transition: theme.transitions.create('width', {
@@ -64,8 +64,19 @@ function App() {
             }
           }}
         >
-          <Toolbar>
-            <IconButton onClick={() => setIsCollapsed(!isCollapsed)}>
+          <Toolbar sx={{ 
+            minHeight: '64px !important',  // 确保Toolbar高度
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: isCollapsed ? 'center' : 'flex-start',
+            px: isCollapsed ? 0 : 2  // 调整内边距
+          }}>
+            <IconButton 
+              onClick={() => setIsCollapsed(!isCollapsed)}
+              sx={{
+                margin: isCollapsed ? '0 auto' : 'inherit'  // 居中图标
+              }}
+            >
               <MenuIcon />
             </IconButton>
           </Toolbar>
