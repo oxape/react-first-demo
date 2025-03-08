@@ -8,32 +8,30 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar
+  Toolbar,
+  IconButton,
+  useTheme,
+  useMediaQuery
 } from '@mui/material'
+import MenuIcon from '@mui/icons-material/Menu'
 import HomeIcon from '@mui/icons-material/Home'
 import CounterIcon from '@mui/icons-material/Calculate'
-import Home from './pages/Home'
-import Counter from './pages/Counter'
+import { Link, Outlet } from 'react-router-dom'
 
 const drawerWidth = 240
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('home')
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   const menuItems = [
-    { text: 'Home', icon: <HomeIcon />, page: 'home' },
-    { text: 'Counter', icon: <CounterIcon />, page: 'counter' }
+    { text: 'Home', icon: <HomeIcon />, path: '/' },
+    { text: 'Counter', icon: <CounterIcon />, path: '/counter' }
   ]
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <Home />
-      case 'counter':
-        return <Counter />
-      default:
-        return <Home />
-    }
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen)
   }
 
   const drawer = (
@@ -42,7 +40,7 @@ function App() {
       <List>
         {menuItems.map((item) => (
           <ListItem key={item.text} disablePadding>
-            <ListItemButton onClick={() => setCurrentPage(item.page)}>
+            <ListItemButton component={Link} to={item.path}>
               <ListItemIcon>{item.icon}</ListItemIcon>
               <ListItemText primary={item.text} />
             </ListItemButton>
@@ -55,19 +53,27 @@ function App() {
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
-      <Drawer
-        variant="permanent"
-        sx={{
-          width: drawerWidth,
-          flexShrink: 0,
-          '& .MuiDrawer-paper': {
-            width: drawerWidth,
-            boxSizing: 'border-box'
-          }
-        }}
+      <Box
+        component="nav"
+        sx={{ width: { sm: drawerWidth }, flexShrink: { sm: 0 } }}
       >
-        {drawer}
-      </Drawer>
+        <Drawer
+          variant={isMobile ? 'temporary' : 'permanent'}
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          ModalProps={{
+            keepMounted: true // Better open performance on mobile.
+          }}
+          sx={{
+            '& .MuiDrawer-paper': {
+              width: drawerWidth,
+              boxSizing: 'border-box'
+            }
+          }}
+        >
+          {drawer}
+        </Drawer>
+      </Box>
       <Box
         component="main"
         sx={{
@@ -76,8 +82,19 @@ function App() {
           width: { sm: `calc(100% - ${drawerWidth}px)` }
         }}
       >
-        <Toolbar />
-        {renderPage()}
+        <Toolbar>
+          {isMobile && (
+            <IconButton
+              color="inherit"
+              edge="start"
+              onClick={handleDrawerToggle}
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+          )}
+        </Toolbar>
+        <Outlet />
       </Box>
     </Box>
   )
