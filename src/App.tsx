@@ -18,7 +18,9 @@ import {
 import MenuIcon from '@mui/icons-material/Menu'
 import HomeIcon from '@mui/icons-material/Home'
 import CounterIcon from '@mui/icons-material/Calculate'
+import SettingsIcon from '@mui/icons-material/Settings'
 import { Link, Outlet } from 'react-router-dom'
+import { useUserStore } from './contexts/UserContext'
 
 const drawerWidth = 240
 
