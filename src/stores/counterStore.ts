@@ -1,24 +1,24 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable } from 'mobx'
 
 class CounterStore {
-  count = 0;
+  count = 0
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this)
   }
 
   increment() {
-    this.count++;
+    this.count++
   }
 
   decrement() {
-    this.count--;
+    this.count--
   }
 
   reset() {
-    this.count = 0;
+    this.count = 0
   }
 }
 
-const counterStore = new CounterStore();
-export default counterStore;
+const counterStore = new CounterStore()
+export default counterStore
