@@ -41,7 +41,7 @@ function App() {
       <Box
         component="nav"
         sx={{
-          width: { sm: isCollapsed ? 56 : drawerWidth },
+          width: { sm: isCollapsed ? 64 : drawerWidth },
           flexShrink: { sm: 0 }
         }}
       >
@@ -54,7 +54,7 @@ function App() {
           }}
           sx={{
             '& .MuiDrawer-paper': {
-              width: isCollapsed ? 64 : drawerWidth,  // 增加收起时的宽度
+              width: { sm: isCollapsed ? 64 : drawerWidth },
               boxSizing: 'border-box',
               overflowX: 'hidden',
               transition: theme.transitions.create('width', {
