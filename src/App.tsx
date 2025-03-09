@@ -18,10 +18,10 @@ import {
 import MenuIcon from '@mui/icons-material/Menu'
 import HomeIcon from '@mui/icons-material/Home'
 import CounterIcon from '@mui/icons-material/Calculate'
-import SettingsIcon from '@mui/icons-material/Settings'
+// import SettingsIcon from '@mui/icons-material/Settings'
 import { Link, Outlet } from 'react-router-dom'
-import { UserContextModule } from './contexts/UserContext'
-const { useUser } = UserContextModule
+import { useContext } from 'react'
+import { UserContext } from './contexts/UserContext'
 
 const drawerWidth = 240
 
@@ -32,6 +32,7 @@ function App() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const { user } = useContext(UserContext)
 
   const menuItems = [
     { text: 'Home', icon: <HomeIcon />, path: '/' },
@@ -162,7 +163,7 @@ function App() {
             </IconButton>
           )}
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Welcome, {useUser().username}
+            Welcome, {user.name}
           </Typography>
         </Toolbar>
         <Outlet />
