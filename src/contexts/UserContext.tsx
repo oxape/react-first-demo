@@ -18,7 +18,4 @@ const useUserContext = () => {
   return store
 }
 
-export const UserContextModule = {
-  Provider: UserContextProvider,
-  useUser: useUserContext
-}
+export { UserContextProvider, useUserContext }
