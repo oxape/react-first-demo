@@ -4,13 +4,16 @@ import Home from './pages/Home'
 import Counter from './pages/Counter'
 import Settings from './pages/Settings'
 import { UserProvider } from './contexts/UserProvider'
+import { QueryProvider } from './contexts/QueryClientProvider'
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: (
       <UserProvider>
-        <App />
+        <QueryProvider>
+          <App />
+        </QueryProvider>
       </UserProvider>
     ),
     children: [
