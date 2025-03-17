@@ -37,6 +37,7 @@ function App() {
   const menuItems = [
     { text: 'Home', icon: <HomeIcon />, path: '/' },
     { text: 'Counter', icon: <CounterIcon />, path: '/counter' },
+    { text: 'Memo', icon: <HomeIcon />, path: '/memo' },
     { text: 'Settings', icon: <HomeIcon />, path: '/settings' }
   ]
 
