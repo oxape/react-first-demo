@@ -135,7 +135,7 @@ const ParentWithMemo = () => {
   )
 }
 
-const MemoPage: FC = () => {
+const Memo: FC = () => {
   return (
     <>
       <MemoParent1 />
@@ -146,4 +146,4 @@ const MemoPage: FC = () => {
   )
 }
 
-export default MemoPage
+export default Memo

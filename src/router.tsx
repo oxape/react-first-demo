@@ -3,7 +3,8 @@ import App from './App'
 import Home from './pages/Home'
 import Counter from './pages/Counter'
 import Settings from './pages/Settings'
-import MemoPage from './pages/MemoPage'
+import Memo from './pages/Memo'
+import State from './pages/State'
 import { UserProvider } from './contexts/UserProvider'
 import { QueryProvider } from './contexts/QueryClientProvider'
 
@@ -27,8 +28,12 @@ const router = createBrowserRouter([
         element: <Counter />
       },
       {
+        path: 'state',
+        element: <State />
+      },
+      {
         path: 'memo',
-        element: <MemoPage />
+        element: <Memo />
       },
       {
         path: 'settings',
