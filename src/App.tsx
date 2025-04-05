@@ -39,6 +39,7 @@ function App() {
     { text: 'Counter', icon: <CounterIcon />, path: '/counter' },
     { text: 'State', icon: <HomeIcon />, path: '/state' },
     { text: 'Memo', icon: <HomeIcon />, path: '/memo' },
+    { text: 'Search', icon: <HomeIcon />, path: '/search' },
     { text: 'Settings', icon: <HomeIcon />, path: '/settings' }
   ]
 
